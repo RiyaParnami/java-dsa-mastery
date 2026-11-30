@@ -342,6 +342,68 @@ kunal = new Student();            // ✗ error — cannot point to another objec
 
 ---
 
+## `static` — One Copy Shared by All Objects
+
+**Example:** a `Human` class.
+
+```
+Human
+──────────────────────────────────
+age, name, salary, married         ← every object gets its OWN copy of these
+pop = 1 → 2 → 3                    ← ONE value, shared by all the objects
+```
+- `age`, `name`, `salary`, `married` are **object variables** — each human has different values.
+- `pop` (population) is **not about one human** — it is about **all of them**. There should be **one** `pop`, not one per object.
+
+```
+                         Human
+                 ( pop = 1 → 2 → 3 )              ← one shared pop
+              /             |              \
+   13, Kunal, F        (3rd object)       35, Rahul, T
+   object 1              object 2           object 3
+```
+Each time a human is created, the **same** `pop` goes up by one. The sketch crosses out `1` and `2` and circles `3`: there is only **one** variable, and its value was **overwritten** each time — after 3 objects it holds `3`.
+
+### The `static` Keyword (VVI)
+
+A variable declared **`static`** belongs to the **class**, not to any object. There is **one copy**, shared by **every** object of the class.
+
+```java
+class Human {
+    int age;                          // one per object
+    String name;                      // one per object
+    int salary;                       // one per object
+    boolean married;                  // one per object
+
+    static long population;           // ONE for the whole class, shared
+
+    Human(int a, String n, boolean m) {
+        age = a;
+        name = n;
+        married = m;
+        Human.population++;           // every new human adds 1 to the shared count
+    }
+}
+```
+```java
+Human one   = new Human(13, "Kunal", false);     // population = 1
+Human two   = new Human(25, "Anil", false);      // population = 2   (an example middle object)
+Human three = new Human(35, "Rahul", true);      // population = 3
+
+System.out.println(Human.population);            // 3
+```
+- A **static** variable is reached through the **class name**: `Human.population`.
+- `salary` etc. stay **separate** for each object, while `population` is a **single** value.
+
+| | Object variable (`age`, `name`, …) | `static` variable (`population`) |
+|---|---|---|
+| Belongs to | each **object** | the **class** |
+| Copies | one **per object** | **one** in total |
+| Changes seen by | only that object | **all** objects |
+| Accessed as | `one.age` | `Human.population` |
+
+---
+
 ## Summary
 
 - A **class** is a template — a **logical construct**; it takes no memory.
@@ -357,4 +419,5 @@ kunal = new Student();            // ✗ error — cannot point to another objec
 - Variables start with **default values** (`0`, `null`, `0.0`); the constructor replaces them. Every object has its **own copy**.
 - `Student two = one;` copies the **reference** — both names point to the **same object**.
 - An object with **no reference** is garbage; the **garbage collector (GC)** frees its memory.
+- A **`static`** variable belongs to the **class**: one copy shared by all objects (e.g. `Human.population`).
 - `final` fixes a variable: always **initialize while declaring**. For an object, the **reference** can't change, but the object's **data can**.
