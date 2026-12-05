@@ -404,6 +404,92 @@ System.out.println(Human.population);            // 3
 
 ---
 
+## Inheritance
+
+### ① The Idea
+
+In real life, **children inherit** things from their **parents**: money, human traits, values.
+
+```
+Parents   ──────────►   Children
+(money, human traits, values)  → passed down
+```
+
+### In OOP
+
+A **child class** inherits the properties of a **base class**:
+
+```
+┌──────────────────┐
+│    Base class    │
+│      l, w, h     │       ← the child class is inheriting
+└────────┬─────────┘         properties from the base class
+         │
+         ▼
+┌──────────────────┐
+│    Child class   │
+│      weight      │       ← its own extra property
+└──────────────────┘
+```
+The child gets **everything the base class has** (`l`, `w`, `h`) **plus** what it adds itself (`weight`).
+
+### The `extends` Keyword (VVI)
+
+Example from the sketch — a `Box` (base class) and a `BoxWeight` (child class):
+
+```java
+class Box {                        // base class
+    double l;
+    double w;
+    double h;
+}
+
+class BoxWeight extends Box {      // child class: inherits l, w, h from Box
+    double weight;                 // + its own variable
+}
+```
+(In the sketch the generic names are `class Child extends Base { int weight; }`.)
+
+```java
+BoxWeight box = new BoxWeight();
+
+box.l = 10;                        // from the base class
+box.w = 5;
+box.h = 2;
+box.weight = 3;                    // from the child class
+```
+The child object can use **all four** variables: `l`, `w`, `h` and `weight`.
+
+### What `new Child()` Does
+
+> **`new Child()` also initializes the parent class variables.**
+
+A child object **contains** the parent's variables too, so creating it sets up **both** parts:
+```
+reference ───►  HEAP:  ┌──────────────────────────┐
+(box)                  │ l, w, h      (from Box)  │
+                       │ weight   (from BoxWeight)│
+                       └──────────────────────────┘
+```
+(Java runs the parent's constructor first, then the child's — more on this later.)
+
+### Another Example — `Species`
+
+```
+              Species
+               age                ← common to every species
+             /        \
+         Human          Fish
+```
+`Human` and `Fish` both **extend** `Species`, so both **inherit `age`**:
+```java
+Human kunal = new Human();
+kunal.age = 20;                    // `age` comes from Species
+```
+Put what is **common** in the **base class**; the child classes add only what is **different**.
+
+---
+
 ## Summary
 
 - A **class** is a template — a **logical construct**; it takes no memory.
@@ -420,4 +506,6 @@ System.out.println(Human.population);            // 3
 - `Student two = one;` copies the **reference** — both names point to the **same object**.
 - An object with **no reference** is garbage; the **garbage collector (GC)** frees its memory.
 - A **`static`** variable belongs to the **class**: one copy shared by all objects (e.g. `Human.population`).
+- **Inheritance:** a child class gets the properties of a base class using **`extends`** (`class BoxWeight extends Box`).
+- `new Child()` also **initializes the parent class variables**.
 - `final` fixes a variable: always **initialize while declaring**. For an object, the **reference** can't change, but the object's **data can**.
