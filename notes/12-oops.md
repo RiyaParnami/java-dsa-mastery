@@ -490,6 +490,113 @@ Put what is **common** in the **base class**; the child classes add only what is
 
 ---
 
+## Types of Inheritance
+
+### ① Single Inheritance
+
+**One class extends another class.**
+```
+ Box
+  │
+  ▼
+ BoxWeight
+```
+```java
+class Box { double l, w, h; }
+class BoxWeight extends Box { double weight; }
+```
+
+### ② Multilevel Inheritance
+
+A **chain**: a class extends a class, which in turn extends another class.
+```
+ Box
+  │
+  ▼
+ BoxWeight
+  │
+  ▼
+ BoxPrice
+```
+```java
+class Box { double l, w, h; }
+class BoxWeight extends Box { double weight; }
+class BoxPrice extends BoxWeight { double cost; }
+```
+`BoxPrice` gets `weight` from `BoxWeight` **and** `l, w, h` from `Box` (through `BoxWeight`).
+
+### ③ Multiple Inheritance — Not Allowed in Java
+
+**One class extending more than 1 class.**
+
+> **Not allowed in Java.** (We will do this with **interfaces**.)
+
+```
+   A (n = 5)       B (n = 10)
+        \           /
+         ▼         ▼
+              C
+```
+```java
+class C extends A, B { }          // ✗ compile error in Java
+```
+**Why it is a problem:** both parents have a variable `n`, so which one does `C` get?
+```java
+C obj = new C();
+obj.n                              // ?  5 (from A) or 10 (from B)?  — ambiguous
+```
+This confusion is why Java does **not** allow it (i.e. **not in Java**).
+
+### ④ Hierarchical Inheritance
+
+**One class is inherited by many classes.**
+```
+            A
+        /   |   \
+       ▼    ▼    ▼
+       B    C    D
+```
+```java
+class A { }
+class B extends A { }
+class C extends A { }
+class D extends A { }
+```
+Allowed in Java — each child extends only **one** class (`A`), but `A` has **many** children (like `Species` → `Human`, `Fish`).
+
+### ⑤ Hybrid Inheritance
+
+**A combination of single and multiple inheritance.**
+```
+          A
+        /   \
+       ▼     ▼
+       B     C
+        \   /
+         ▼ ▼
+          D
+```
+`D` extends **both** `B` and `C`, which is multiple inheritance — so this is **not in Java** either. (Check the **interfaces** lecture.)
+
+### A Class Cannot Extend Itself
+
+The sketch also shows `Box` with an arrow looping back to itself, crossed out:
+```java
+class Box extends Box { }          // ✗ a class cannot inherit from itself
+```
+
+### Summary of the Types
+
+| # | Type | Meaning | In Java? |
+|---|---|---|---|
+| 1 | Single | one class extends another class | ✓ |
+| 2 | Multilevel | `A → B → C` chain | ✓ |
+| 3 | Multiple | one class extends **more than one** class | ✗ (use interfaces) |
+| 4 | Hierarchical | one class inherited by **many** classes | ✓ |
+| 5 | Hybrid | single + multiple combined | ✗ (use interfaces) |
+
+---
+
 ## Summary
 
 - A **class** is a template — a **logical construct**; it takes no memory.
@@ -508,4 +615,5 @@ Put what is **common** in the **base class**; the child classes add only what is
 - A **`static`** variable belongs to the **class**: one copy shared by all objects (e.g. `Human.population`).
 - **Inheritance:** a child class gets the properties of a base class using **`extends`** (`class BoxWeight extends Box`).
 - `new Child()` also **initializes the parent class variables**.
+- **Types of inheritance:** single, multilevel and hierarchical work in Java. **Multiple** and **hybrid** are **not allowed** (interfaces are used instead).
 - `final` fixes a variable: always **initialize while declaring**. For an object, the **reference** can't change, but the object's **data can**.
