@@ -597,6 +597,65 @@ class Box extends Box { }          // ✗ a class cannot inherit from itself
 
 ---
 
+## Polymorphism
+
+**Poly** + **morphism**:
+```
+Poly      →  many
+Morphism  →  ways to represent
+```
+**Polymorphism = many ways to represent** the same thing.
+
+### Example — Shapes and `area()`
+
+```
+                 Shapes
+                 area ?
+             /      |       \
+        Triangle  Square   Circle
+```
+Every shape has an **area**, but the area is **calculated differently** for each one:
+
+| Shape | area |
+|---|---|
+| Triangle | `½ × base × height` |
+| Square | `side × side` |
+| Circle | `π × radius × radius` |
+
+It is the **same name** (`area`) with **many forms** — one for each shape. A call like `shape.area()` gives the right result **for that kind of shape**.
+
+```java
+class Shapes {
+    double area() {
+        return 0;
+    }
+}
+
+class Triangle extends Shapes {
+    double base, height;
+    double area() {
+        return 0.5 * base * height;
+    }
+}
+
+class Square extends Shapes {
+    double side;
+    double area() {
+        return side * side;
+    }
+}
+
+class Circle extends Shapes {
+    double radius;
+    double area() {
+        return Math.PI * radius * radius;
+    }
+}
+```
+(How Java decides which `area()` runs is covered next.)
+
+---
+
 ## Summary
 
 - A **class** is a template — a **logical construct**; it takes no memory.
@@ -616,4 +675,5 @@ class Box extends Box { }          // ✗ a class cannot inherit from itself
 - **Inheritance:** a child class gets the properties of a base class using **`extends`** (`class BoxWeight extends Box`).
 - `new Child()` also **initializes the parent class variables**.
 - **Types of inheritance:** single, multilevel and hierarchical work in Java. **Multiple** and **hybrid** are **not allowed** (interfaces are used instead).
+- **Polymorphism** = poly (many) + morphism (ways to represent): the same name (`area()`) can behave in many ways, e.g. for `Triangle`, `Square`, `Circle`.
 - `final` fixes a variable: always **initialize while declaring**. For an object, the **reference** can't change, but the object's **data can**.
