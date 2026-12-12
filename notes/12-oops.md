@@ -652,7 +652,99 @@ class Circle extends Shapes {
     }
 }
 ```
-(How Java decides which `area()` runs is covered next.)
+### Types of Polymorphism
+
+#### ① Compile Time / Static Polymorphism
+
+> **Achieved via method overloading.**
+
+**Overloading:** the **same name**, but the **types, arguments, return types and ordering can be different**.
+
+**Example: multiple constructors**
+```java
+class A {
+    int x, y;
+
+    A() {                          // no arguments
+        x = 0;
+        y = 0;
+    }
+
+    A(int p, int q) {              // two arguments
+        x = p;
+        y = q;
+    }
+}
+```
+```java
+A a  = new A();                    // calls the first constructor
+A a2 = new A(3, 4);                // calls the second constructor
+```
+Same name `A(...)`, different arguments — Java picks the right one by looking at the arguments **while compiling**, which is why it is **compile time** polymorphism.
+
+The same works for ordinary methods:
+```java
+static int sum(int a, int b)           { return a + b; }
+static int sum(int a, int b, int c)    { return a + b + c; }
+static double sum(double a, double b)  { return a + b; }
+```
+(Note: the **argument list** — number, types or order — must differ. A different **return type alone** is not enough.)
+
+#### ② Runtime / Dynamic Polymorphism
+
+> **Achieved by method overriding.**
+
+**Overriding:** the child class gives **its own version** of a method it inherited from the parent — **same name, same arguments**.
+
+```java
+class Shapes {
+    void area() {
+        System.out.println("Area of a shape");
+    }
+}
+
+class Circle extends Shapes {
+    @Override
+    void area() {                          // overrides Shapes.area()
+        System.out.println("Area of a circle");
+    }
+}
+```
+
+### Upcasting — `Parent obj = new Child();` (VVI)
+
+```java
+Shapes obj = new Circle();     // a Parent reference holding a Child object
+obj.area();                    // which area() will run?
+```
+> **Here, which method will be called depends on the object** (`Circle`), **not on the reference type** (`Shapes`). So `Circle`'s `area()` runs.
+
+This is known as **upcasting**: a **parent-type reference** pointing to a **child-type object**.
+
+### How Java Determines This — Dynamic Method Dispatch
+
+> **How Java determines which method to call: dynamic method dispatch.**
+
+- The decision is made at **runtime**, by looking at the **actual object** `obj` refers to.
+- This is **how overriding works**.
+
+```
+ Shapes obj = new Circle();
+  ↑ reference type       ↑ object type → decides which area() runs
+  (compile time)          (runtime)
+```
+Because of this, **one** `Shapes` reference can hold a `Triangle`, a `Square` or a `Circle`, and `obj.area()` gives the right area every time — the many forms of **polymorphism**.
+
+(Through a `Shapes` reference you can only **use what `Shapes` declares**; the **overridden version** of those methods runs.)
+
+### Compile Time vs Runtime Polymorphism
+
+| | ① Compile time / static | ② Runtime / dynamic |
+|---|---|---|
+| Achieved by | method **overloading** | method **overriding** |
+| Same name, but | arguments (types / number / order) differ | same arguments, **different class** (child redefines parent's method) |
+| Decided | while **compiling** | while the program **runs** (dynamic method dispatch) |
+| Example | `new A()` vs `new A(3, 4)` | `Shapes obj = new Circle(); obj.area();` |
 
 ---
 
@@ -676,4 +768,6 @@ class Circle extends Shapes {
 - `new Child()` also **initializes the parent class variables**.
 - **Types of inheritance:** single, multilevel and hierarchical work in Java. **Multiple** and **hybrid** are **not allowed** (interfaces are used instead).
 - **Polymorphism** = poly (many) + morphism (ways to represent): the same name (`area()`) can behave in many ways, e.g. for `Triangle`, `Square`, `Circle`.
+- **Compile time (static)** polymorphism = **method overloading** (same name, different arguments, e.g. multiple constructors).
+- **Runtime (dynamic)** polymorphism = **method overriding**; `Parent obj = new Child();` is **upcasting**, and Java picks the method using **dynamic method dispatch**.
 - `final` fixes a variable: always **initialize while declaring**. For an object, the **reference** can't change, but the object's **data can**.
