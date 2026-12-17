@@ -748,6 +748,39 @@ Because of this, **one** `Shapes` reference can hold a `Triangle`, a `Square` or
 
 ---
 
+## Encapsulation
+
+> **Wrapping up the implementation of the data members and methods in a class.**
+
+The **data** (variables) and the **methods** that work on that data are bundled together in **one unit — the class**.
+
+```java
+class Student {
+    int rno;                       // data members
+    String name;
+    float marks;
+
+    void display() {               // method that works on that data
+        System.out.println(rno + " " + name + " " + marks);
+    }
+}
+```
+Everything about a student — its data and what it can do — lives inside the `Student` class.
+
+---
+
+## Abstraction
+
+> **Hiding unnecessary details and showing valuable information.**
+
+The user of a class sees **what it does**, not **how it does it**. For example, you call `list.add(5)` without knowing how `ArrayList` stores the elements internally.
+
+---
+
+> **For in-depth → check the video and notes.** (Encapsulation and abstraction are covered in detail there.)
+
+---
+
 ## Summary
 
 - A **class** is a template — a **logical construct**; it takes no memory.
@@ -770,4 +803,6 @@ Because of this, **one** `Shapes` reference can hold a `Triangle`, a `Square` or
 - **Polymorphism** = poly (many) + morphism (ways to represent): the same name (`area()`) can behave in many ways, e.g. for `Triangle`, `Square`, `Circle`.
 - **Compile time (static)** polymorphism = **method overloading** (same name, different arguments, e.g. multiple constructors).
 - **Runtime (dynamic)** polymorphism = **method overriding**; `Parent obj = new Child();` is **upcasting**, and Java picks the method using **dynamic method dispatch**.
+- **Encapsulation:** wrapping up the implementation of the data members and methods in a class.
+- **Abstraction:** hiding unnecessary details and showing valuable information.
 - `final` fixes a variable: always **initialize while declaring**. For an object, the **reference** can't change, but the object's **data can**.
