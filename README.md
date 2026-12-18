@@ -18,7 +18,7 @@ This repository focuses on consistent learning through concept implementation, s
 | Metric | Value |
 | :--- | :--- |
 | Topics Completed | 4 / 22 |
-| Implementations Written | 145 |
+| Implementations Written | 147 |
 | Current Focus | Object Oriented Programming |
 | Target Completion | October 2026 |
 
@@ -166,7 +166,7 @@ This repository focuses on consistent learning through concept implementation, s
   - [ ] Method overloading and overriding
 - [ ] **Java-Specific Constructs**
   - [x] Static vs non-static members
-  - [ ] Packages and access control
+  - [x] Packages and access control
   - [ ] Interfaces and abstract classes
   - [ ] Annotations
   - [x] Singleton design pattern
