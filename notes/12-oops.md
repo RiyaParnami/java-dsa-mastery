@@ -781,6 +781,49 @@ The user of a class sees **what it does**, not **how it does it**. For example, 
 
 ---
 
+## Packages
+
+A **package** is a **group of related classes** kept together — like a folder for classes. Packages keep large programs organised and stop class names from clashing.
+
+```
+                 Packages
+               /          \
+        User defined      In-built
+            ✓
+```
+- **User defined:** packages **you** create for your own classes (the one the lecture focuses on, ticked in the sketch).
+- **In-built:** packages that **come with Java**.
+
+### In-built Packages — the `java` Package
+
+```
+                              java
+     /        |        |         |        |       \
+   lang       io      util     applet     awt      net
+    ✓                  │
+                  data structures
+```
+| Package | What it holds |
+|---|---|
+| `java.lang` | core classes (`String`, `Math`, `System`, …) — **imported automatically** ✓ |
+| `java.io` | input / output |
+| `java.util` | **data structures** (`ArrayList`, `HashMap`, …) |
+| `java.applet` | applets |
+| `java.awt` | graphical user interface (GUI) classes |
+| `java.net` | networking |
+
+> **Collections → separate video.** (`java.util` and the collections framework are covered there.)
+
+Using a class from a package:
+```java
+import java.util.ArrayList;            // bring ArrayList in from java.util
+
+ArrayList<Integer> list = new ArrayList<>();
+```
+`java.lang` needs no `import`; that is why `String` and `System.out.println` work without one.
+
+---
+
 ## Summary
 
 - A **class** is a template — a **logical construct**; it takes no memory.
@@ -806,3 +849,4 @@ The user of a class sees **what it does**, not **how it does it**. For example, 
 - **Encapsulation:** wrapping up the implementation of the data members and methods in a class.
 - **Abstraction:** hiding unnecessary details and showing valuable information.
 - `final` fixes a variable: always **initialize while declaring**. For an object, the **reference** can't change, but the object's **data can**.
+- **Packages** group related classes: **user defined** and **in-built** (`java.lang`, `io`, `util`, `applet`, `awt`, `net`). `java.util` has the data structures (collections are a separate video).
