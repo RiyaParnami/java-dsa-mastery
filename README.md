@@ -18,7 +18,7 @@ This repository focuses on consistent learning through concept implementation, s
 | Metric | Value |
 | :--- | :--- |
 | Topics Completed | 4 / 22 |
-| Implementations Written | 150 |
+| Implementations Written | 151 |
 | Current Focus | Object Oriented Programming |
 | Target Completion | October 2026 |
 
@@ -171,7 +171,7 @@ This repository focuses on consistent learning through concept implementation, s
   - [ ] Annotations
   - [x] Singleton design pattern
   - [ ] `final`, `finalize`, `finally`
-  - [ ] Object class and object cloning
+  - [x] Object class and object cloning
   - [ ] Generics
   - [ ] Exception handling (`try-catch-finally`, custom exceptions)
 
